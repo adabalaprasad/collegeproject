@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: marks-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/examdb
+    username: postgres
+    password: 1234
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+resilience4j:
+  circuitbreaker:
+    instances:
+      studentService:
+        failure-rate-threshold: 50
+        sliding-window-size: 5
+        wait-duration-in-open-state: 10s
+server:
+  port: 2003
